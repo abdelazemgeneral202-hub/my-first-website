@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمانك يبدأ بثقتك | أبطال المواقف</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>أبطال المواقف</h1>
+        <p>🛡️ أمانك يبدأ بثقتك - دليلك للتصدي للتنمر</p>
+    </header>
+    
+    <div id="main-portals-container" class="content-section">
+        
+        <div id="portal-children" class="portal-card">
+            <h2>👦👧 أنا طفل / مراهق</h2>
+            <p>أدوات لتعزيز الثقة بالنفس، اختبارات مواقف، وخطوات واضحة للدفاع عن النفس.</p>
+            <button id="btn-scenarios" onclick="showContent('quiz-content'); loadQuestion();">
+                <span class="emoji">🧠</span>ابدأ اختبارات المواقف
+            </button>
+        </div>
+        
+        <div id="portal-parents" class="portal-card">
+            <h2>👨‍👩‍👧‍👦 أنا ولي أمر</h2>
+            <p>أدلة الكشف المبكر، وقواعد الحوار الذهبية، وخطة التدخل المدرسي.</p>
+            <button onclick="showContent('parents-content')">
+                <span class="emoji">🔍</span>دليل الوالدين
+            </button>
+        </div>
+        
+        <div id="portal-teachers" class="portal-card">
+            <h2>👩‍🏫 أنا معلم / مربي</h2>
+            <p>دليل الإدارة الصفية، خطوات التدخل الفوري، وسياسات الإبلاغ والتوثيق.</p>
+            <button onclick="showContent('teachers-content')">
+                <span class="emoji">📝</span>دليل المعلمين
+            </button>
+        </div>
+    </div> 
+    
+    <div id="quiz-content" style="display: none;" class="content-section">
+        <a href="#" onclick="showContent('main-portals-container')" class="back-link">🔙 العودة إلى البوابات الرئيسية</a>
+        <h2>اختبار المواقف التفاعلي 🧠</h2>
+        <div id="question-text"></div>
+        <div id="options-container"></div>
+        <div id="feedback-message"></div>
+        <button id="next-question-btn" style="display: none;">السؤال التالي</button>
+    </div>
+
+    <div id="parents-content" style="display: none;" class="content-section">
+        <a href="#" onclick="showContent('main-portals-container')" class="back-link">🔙 العودة إلى البوابات الرئيسية</a>
+        <h2>دليل الوالدين: الكشف والدعم والتدخل</h2>
+
+        <div class="content-sections-container">
+            
+            <section class="info-card">
+                <h3>1. علامات التنمر الصامتة (Checklist) 🔍</h3>
+                <p>قد لا يتحدث طفلك، لكن جسده وسلوكه يتحدثان. إليك أهم المؤشرات التي يجب الانتباه إليها:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المحور</th>
+                            <th>العلامة المحددة</th>
+                            <th>الإشارة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>**الرفض الجسدي**</td>
+                            <td>الرفض المفاجئ للذهاب إلى المدرسة أو شكاوى متكررة من آلام في المعدة/الرأس قبل الذهاب.</td>
+                            <td>⚠️</td>
+                        </tr>
+                        <tr>
+                            <td>**التغير العاطفي**</td>
+                            <td>الانسحاب الاجتماعي، أو نوبات غضب/بكاء غير مبررة، أو فقدان الاهتمام بالأنشطة.</td>
+                            <td>😥</td>
+                        </tr>
+                        <tr>
+                            <td>**الضرر المادي**</td>
+                            <td>ملابس أو متعلقات مدرسية تالفة أو مفقودة دون تفسير، أو طلب متكرر للنقود.</td>
+                            <td>💰</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="info-card">
+                <h3>2. قواعد الحوار الذهبية (التصديق والشراكة) 🗣️</h3>
+                <p>يجب أن يكون هدفك الأول هو بناء الثقة وإزالة اللوم عن طفلك:</p>
+                
+                <ul>
+                    <li>**الخطأ المدمر:** لا تلوم طفلك ولا تقلل من شأن المشكلة.</li>
+                    <li>**عبارة البداية القوية:** ابدأ دائماً بـ: **"أنا أشعر بك وأنا أقف بجانبك."** (لترسيخ التعاطف والشراكة).</li>
+                    <li>**جمع الحقائق:** اطرح سؤالاً مفتوحاً مثل: "هل يمكنك أن تخبرني المزيد عن الموقف؟ ما الذي حدث بالضبط؟" (لتشجيعه على الحديث دون ضغط).</li>
+                </ul>
+            </section>
+
+            <section class="info-card">
+                <h3>3. خطة التدخل والتوثيق (Action Plan) 📞</h3>
+                <p>لا تتخذ الإجراءات بنفسك؛ اتبع المسار الرسمي لضمان فعالية التدخل:</p>
+                
+                <ol>
+                    <li>**نقطة الاتصال الأولى:** تواصل مع **الأخصائي الاجتماعي/المرشد الطلابي** في المدرسة أولاً.</li>
+                    <li>**التوثيق الرسمي:** أصر على **فتح محضر رسمي للحادثة (Incident Report)** لضمان تسجيلها وفقاً لسياسة المدرسة.</li>
+                    <li>**التصعيد والمتابعة:** في حال عدم الاستجابة، قم **بالتصعيد إلى مدير المدرسة** واطلب خطة متابعة وجدولاً زمنياً مكتوباً للإجراءات المتخذة.</li>
+                </ol>
+            </section>
+            
+        </div>
+    </div>
+    
+    <div id="teachers-content" style="display: none;" class="content-section">
+        <a href="#" onclick="showContent('main-portals-container')" class="back-link">🔙 العودة إلى البوابات الرئيسية</a>
+        <h2>دليل المعلمين: التدخل والإدارة الصفية</h2>
+
+        <div class="content-sections-container">
+            
+            <section class="info-card">
+                <h3>1. الإدارة الصفية الوقائية (المنع والاستباق) 🛡️</h3>
+                <p>أسس الثقافة الصفية تبدأ من اليوم الأول لتقليل فرص حدوث التنمر:</p>
+                
+                <ul>
+                    <li>**المبدأ الأساسي:** ترسيخ **"قاعدة الصفر في المئة للتسامح، وقاعدة المئة في المئة للإبلاغ."**</li>
+                    <li>**الإعداد المبكر:** التحديد الواضح لقواعد الصف حول الاحترام والتنوع.</li>
+                    <li>**المراقبة النشطة:** عدم ترك مساحات غير مراقبة، والتركيز على "نقاط التوتر" داخل الفصل وخارجه.</li>
+                </ul>
+            </section>
+
+            <section class="info-card">
+                <h3>2. التدخل الفوري والسريع (لحظة الحادثة) ⏱️</h3>
+                <p>هذه هي الخطوات الحاسمة التي يجب اتخاذها عند مشاهدة واقعة تنمر:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الخطوة</th>
+                            <th>الإجراء</th>
+                            <th>الهدف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>**1. الإيقاف والفصل**</td>
+                            <td>وقف السلوك فوراً وبشكل حاسم وفصل المتنمر عن الضحية.</td>
+                            <td>**السلامة والسيطرة:** ضمان توقف الخطر وتثبيت السيطرة.</td>
+                        </tr>
+                        <tr>
+                            <td>**2. جمع الحقائق**</td>
+                            <td>إجراء مقابلات **منفصلة** مع الضحية والمتنمر والشهود (لتجنب الترهيب).</td>
+                            <td>**الإنصاف والدقة:** الحصول على الحقائق دون تحيز.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="info-card">
+                <h3>3. التوثيق والإبلاغ الرسمي 📄</h3>
+                <p>بعد جمع الحقائق، اتبع مسار الإبلاغ الرسمي للمدرسة:</p>
+                
+                <ol>
+                    <li>**الإحالة الفورية:** إبلاغ **الأخصائي الاجتماعي/المرشد الطلابي** فوراً.</li>
+                    <li>**التوثيق:** تسجيل الحقائق الأساسية للحادثة (من، ماذا، متى) في تقرير رسمي.</li>
+                    <li>**المتابعة:** التأكد من تطبيق سياسة المدرسة للعقوبات، وطلب خطة متابعة مكتوبة.</li>
+                </ol>
+            </section>
+            
+        </div>
+    </div>
+
+    <div id="help-page" style="display: none;" class="content-section">
+        <div class="sos-header">
+            <h1>🚨 مساعدة فورية | STOP 🛑</h1>
+            <p>إذا كنت في خطر، تواصل فوراً. أنت لست وحدك.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-item"><h3>دعم نفسي فوري</h3><a href="tel:+1234567890" class="tel-link" style="color: #AEEA00;">📞 123-456-7890</a></div>
+            <div class="contact-item"><h3>حماية الطفل والإبلاغ</h3><a href="tel:+9876543210" class="tel-link" style="color: #FF7043;">🚨 987-654-3210</a></div>
+        </div>
+        <button id="quick-exit-btn" onclick="quickExit()">خروج سريع</button> 
+    </div>
+    
+    <a href="#" id="emergency-fixed-button" onclick="showContent('help-page')">
+        <span class="emoji">🆘</span> اطلب مساعدة فورية
+    </a>
+
+    <script src="script.js"></script> 
+</body>
+</html>

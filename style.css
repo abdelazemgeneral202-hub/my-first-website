@@ -1,0 +1,338 @@
+/* -------------------------------------- */
+/* 1. التنسيقات الأساسية وإعادة الضبط */
+/* -------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    direction: rtl; 
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fce4ec; 
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 🔑 التعديل الأساسي: تثبيت الخلفية على كامل إطار العرض (Viewport) */
+body::before {
+    content: ''; 
+    position: fixed; /* لتغطية إطار العرض بالكامل بغض النظر عن محتوى الصفحة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* مسار الصورة المتفق عليه */
+    background-image: url('background-kids.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* وضوح كامل كما كان مطلوباً في آخر تعديل */
+    opacity: 1; 
+    
+    z-index: -2; /* وضعه خلف جميع العناصر */
+}
+
+header {
+    background-color: #e91e63; 
+    color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.emoji {
+    font-size: 1.2rem;
+}
+
+/* -------------------------------------- */
+/* 2. تنسيق بوابات الدخول الرئيسية - تم نقل الخلفية من هنا */
+/* -------------------------------------- */
+#main-portals-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 30px;
+
+    /* خصائص أساسية: */
+    position: relative; 
+    overflow: hidden; 
+    z-index: 1; 
+}
+
+/* تم إزالة العنصر الزائف (#main-portals-container::before) بالكامل ونقل محتواه إلى body::before */
+
+.portal-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 2; 
+}
+
+.portal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.portal-card h2 {
+    color: #d81b60;
+    margin-bottom: 15px;
+}
+
+/* -------------------------------------- */
+/* 3. تنسيق الأزرار المشتركة */
+/* -------------------------------------- */
+button {
+    background-color: #f06292; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #d81b60;
+}
+
+/* -------------------------------------- */
+/* 4. تنسيق محتوى الصفحات الداخلية (Quiz, Parents, Teachers) */
+/* -------------------------------------- */
+#quiz-content, #parents-content, #teachers-content {
+    max-width: 900px; 
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+#question-text {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #fce4ec;
+}
+
+#options-container button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: right;
+    background-color: #f8bbd0;
+    color: #333;
+}
+
+#options-container button:hover:not(:disabled) {
+    background-color: #f06292;
+    color: white;
+}
+
+.feedback {
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.positive {
+    background-color: #e8f5e9;
+    color: #4caf50;
+    border: 1px solid #4caf50;
+}
+
+.negative {
+    background-color: #ffebee;
+    color: #f44336;
+    border: 1px solid #f44336;
+}
+
+/* -------------------------------------- */
+/* 5. تنسيق زر العودة (Back Link) */
+/* -------------------------------------- */
+.back-link {
+    display: inline-block;
+    background-color: #f8bbd0;
+    color: #d81b60;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s;
+}
+
+.back-link:hover {
+    background-color: #f06292;
+    color: white;
+}
+
+/* -------------------------------------- */
+/* 6. تنسيق المحتوى التفصيلي (Tables & Lists) */
+/* -------------------------------------- */
+
+.content-sections-container section {
+    background-color: #fce4ec; 
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-right: 5px solid #d81b60; 
+}
+
+.content-sections-container h3 {
+    color: #d81b60;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #f06292;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    border: 1px solid #f8bbd0;
+    padding: 12px;
+    text-align: right;
+}
+
+th {
+    background-color: #f06292;
+    color: white;
+    font-weight: bold;
+}
+
+ul, ol {
+    margin-right: 20px;
+    padding-right: 20px;
+}
+
+ul li, ol li {
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+
+/* -------------------------------------- */
+/* 7. تنسيق زر المساعدة الثابت (SOS) */
+/* -------------------------------------- */
+#emergency-fixed-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ff0000; 
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+    z-index: 1000;
+    transition: background-color 0.2s;
+}
+
+#emergency-fixed-button:hover {
+    background-color: #cc0000;
+}
+
+/* -------------------------------------- */
+/* 8. تنسيق صفحة المساعدة الفورية (SOS) */
+/* -------------------------------------- */
+#help-page {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 2rem;
+    background-color: #000000; 
+    color: #FFFFFF; 
+    text-align: center;
+}
+
+#help-page h1 {
+    color: #FF0000; 
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-grid {
+    margin: 3rem auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 900px;
+    gap: 20px;
+}
+
+.contact-item {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    flex-basis: 45%; 
+}
+
+.contact-item h3 {
+    margin-bottom: 10px;
+    color: #FFFFFF;
+}
+
+.tel-link {
+    font-size: 1.5rem;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+}
+
+/* -------------------------------------- */
+/* 9. تنسيق زر الخروج السريع */
+/* -------------------------------------- */
+#quick-exit-btn {
+    background-color: #FF4500; 
+    color: #FFFFFF;
+    padding: 1rem 2rem;
+    border: 3px solid #FFFFFF;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%); 
+    box-shadow: 0 0 15px #FF4500;
+    z-index: 1001;
+}
+
+/* -------------------------------------- */
+/* 10. تنسيقات شاشات صغيرة */
+/* -------------------------------------- */
+@media (max-width: 768px) {
+    .portal-card {
+        max-width: 90%;
+    }
+    .contact-grid {
+        flex-direction: column;
+    }
+    .contact-item {
+        flex-basis: 100%;
+    }
+}
